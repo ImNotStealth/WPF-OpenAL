@@ -7,6 +7,28 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-
+        <Menu VerticalAlignment="Top" Margin="0,0,0,0" Height="24" >
+            <MenuItem x:Name ="FileButton" Header="File" RenderTransformOrigin="0.493,0.462" Height="24" Width="29">
+            </MenuItem>
+        </Menu>
+        <Border HorizontalAlignment="Center" Height="20" Margin="0,404,0,0" VerticalAlignment="Top" Width="170">
+            <Grid Margin="10,0,10,0">
+                <Button Content="Play" HorizontalAlignment="Left" Margin="74,0,0,0" VerticalAlignment="Center"/>
+                <Button Content="Stop" HorizontalAlignment="Left" Margin="40,0,0,0" VerticalAlignment="Center"/>
+                <Button Content="Resume" HorizontalAlignment="Left" Margin="104,0,0,0" VerticalAlignment="Center"/>
+                <Button Content="Pause" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+        <Slider HorizontalAlignment="Left" Margin="65,406,0,0" VerticalAlignment="Top" Width="120"/>
+        <Label Content="Volume :" HorizontalAlignment="Left" Margin="10,401,0,0" VerticalAlignment="Top"/>
+        <Slider HorizontalAlignment="Left" Margin="120,381,0,0" VerticalAlignment="Top" Width="670"/>
+        <Label Content="Time :" HorizontalAlignment="Left" Margin="77,377,0,0" VerticalAlignment="Top"/>
+        <ListView d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,24,0,58">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn/>
+                </GridView>
+            </ListView.View>
+        </ListView>
     </Grid>
 </Window>

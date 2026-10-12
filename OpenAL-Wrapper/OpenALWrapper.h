@@ -8,5 +8,16 @@ namespace OpenALWrapper {
 		static void Init();
 		static bool InitOpenAL();
 		static void Shutdown();
+
+		static void GenBuffers(array<unsigned int>^ buffers);
+		static void GenSources(array<unsigned int>^ sources);
+		static bool LoadWaveToBuffer(System::String^ path, unsigned int buffer);
+
+		static void Sourcei(unsigned int sid, int param, int value);
+		static void SourcePlay(unsigned int sid);
+
+	public:
+		static const int AL_LOOPING = 0x1007;
+		static const int AL_BUFFER = 0x1009;
 	};
 }

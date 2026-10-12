@@ -1,8 +1,14 @@
 #include "pch.h"
-
 #include "OpenALWrapper.h"
 
 #include "framework/Framework.h"
+
+#include <cstdio>
+#include <iostream>
+#include <windows.h>
+#include <msclr/marshal.h>
+#include <msclr/marshal_cppstd.h>
+using namespace msclr::interop;
 
 namespace OpenALWrapper
 {
@@ -19,5 +25,39 @@ namespace OpenALWrapper
 	void ALFW::Shutdown()
 	{
 		ALFWShutdown();
+	}
+
+	void ALFW::GenBuffers(array<unsigned int>^ buffers)
+	{
+		pin_ptr<unsigned int> p = &buffers[0];
+		alGenBuffers(buffers->Length, p);
+	}
+
+	void ALFW::GenSources(array<unsigned int>^ sources)
+	{
+		pin_ptr<unsigned int> p = &sources[0];
+		alGenSources(sources->Length, p);
+	}
+
+	bool ALFW::LoadWaveToBuffer(System::String^ path, unsigned int buffer)
+	{
+		marshal_context ctx;
+		const char* nativePath = ctx.marshal_as<const char*>(path);
+		AllocConsole();
+		FILE* f;
+		freopen_s(&f, "CONOUT$", "w", stdout);
+		printf("hello from the dll\n");
+		std::cout << nativePath << std::endl;
+		return ALFWLoadWaveToBuffer(nativePath, buffer);
+	}
+
+	void ALFW::Sourcei(unsigned int sid, ALenum param, int value)
+	{
+		alSourcei(sid, param, value);
+	}
+
+	void ALFW::SourcePlay(unsigned int sid)
+	{
+		alSourcePlay(sid);
 	}
 }

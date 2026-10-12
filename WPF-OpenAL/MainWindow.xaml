@@ -13,7 +13,7 @@
         </Menu>
         <Border HorizontalAlignment="Center" Height="20" Margin="0,404,0,0" VerticalAlignment="Top" Width="170">
             <Grid Margin="10,0,10,0">
-                <Button Content="Play" HorizontalAlignment="Left" Margin="74,0,0,0" VerticalAlignment="Center"/>
+                <Button Content="Play" HorizontalAlignment="Left" Margin="74,0,0,0" VerticalAlignment="Center" Click="Button_Click"/>
                 <Button Content="Stop" HorizontalAlignment="Left" Margin="40,0,0,0" VerticalAlignment="Center"/>
                 <Button Content="Resume" HorizontalAlignment="Left" Margin="104,0,0,0" VerticalAlignment="Center"/>
                 <Button Content="Pause" HorizontalAlignment="Left" VerticalAlignment="Center"/>

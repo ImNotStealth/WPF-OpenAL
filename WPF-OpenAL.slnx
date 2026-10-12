@@ -1,3 +1,9 @@
 <Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="OpenAL-Wrapper/OpenAL-Wrapper.vcxproj" />
   <Project Path="WPF-OpenAL/WPF-OpenAL.csproj" />
 </Solution>

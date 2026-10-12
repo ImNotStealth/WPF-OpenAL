@@ -9,4 +9,8 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\OpenAL-Wrapper\OpenAL-Wrapper.vcxproj" />
+  </ItemGroup>
+
 </Project>

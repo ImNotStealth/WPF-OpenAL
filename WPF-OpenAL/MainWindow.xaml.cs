@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using OpenALWrapper;
+using System.Diagnostics;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +21,16 @@ namespace WPF_OpenAL
         public MainWindow()
         {
             InitializeComponent();
+
+            Trace.WriteLine("Init ALFW");
+            ALFW.Init();
+            if (!ALFW.InitOpenAL())
+            {
+                Trace.WriteLine("Init ALFW: Failed");
+                ALFW.Shutdown();
+            }
+            else
+                Trace.WriteLine("Init ALFW: Success");
         }
     }
 }

@@ -18,6 +18,8 @@ namespace WPF_OpenAL
     /// </summary>
     public partial class MainWindow : Window
     {
+        public uint[] uiBuffer = new uint[1];
+        uint[] uiSource = new uint[1];
         public MainWindow()
         {
             InitializeComponent();
@@ -30,29 +32,93 @@ namespace WPF_OpenAL
                 ALFW.Shutdown();
             }
             else
+            {
                 Trace.WriteLine("Init ALFW: Success");
+                ALFW.GenBuffers(uiBuffer);
+                ALFW.GenSources(uiSource);
+            }
+
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void Button_Click_Play(object sender, RoutedEventArgs e)
         {
-            int iState;
+            if (SongList.SelectedItem == null)
+                return;
 
-            uint[] uiBuffer = new uint[1];
-            ALFW.GenBuffers(uiBuffer);
+            //Trace.WriteLine(uiBuffer[0]);
 
-            Trace.WriteLine(uiBuffer[0]);
+            ALFW.SourceStop(uiSource[0]);
+            ALFW.Sourcei(uiSource[0], ALFW.AL_BUFFER, 0);
 
-            if (!ALFW.LoadWaveToBuffer("Spiderman.wav", uiBuffer[0]))
-                Trace.WriteLine("Failed to load Test.wav");
+            string[] split = SongList.SelectedItem.ToString().Split(".");
+            string extension = split[split.Length - 1];
 
-            uint[] uiSource = new uint[1];
-            ALFW.GenSources(uiSource);
-            Trace.WriteLine(uiSource[0]);
-
+            if(extension== "wav")
+            {
+                if (!ALFW.LoadWaveToBuffer(SongList.SelectedItem.ToString(), uiBuffer[0]))
+                    Trace.WriteLine("Failed to load Test.wav");
+            }
+            else if (extension == "ogg")
+            {
+                if (!ALFW.LoadOggToBuffer(SongList.SelectedItem.ToString(), uiBuffer[0]))
+                    Trace.WriteLine("Failed to load Test.wav");
+            }
             ALFW.Sourcei(uiSource[0], ALFW.AL_BUFFER, (int)uiBuffer[0]);
             ALFW.Sourcei(uiSource[0], ALFW.AL_LOOPING, 1);
 
             ALFW.SourcePlay(uiSource[0]);
+        }
+
+
+
+        private void FileButton_Click(object sender, RoutedEventArgs e)
+        {
+            Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog();
+
+            dlg.DefaultExt = "*";
+            dlg.Filter = "All files|*.*|Wave (*.wav)|*.wav|OGG Files (*.ogg)|*.ogg";
+            dlg.Multiselect = true;
+            Nullable<bool> result = dlg.ShowDialog();
+
+            if (result == true)
+            {
+                foreach (string s in dlg.FileNames)
+                {
+                    SongList.Items.Add(s);
+                }
+            }
+        }
+
+
+        private void SongList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            Trace.WriteLine(SongList.SelectedItem);
+        }
+
+        private void Button_Click_Pause(object sender, RoutedEventArgs e)
+        {
+            ALFW.SourcePause(uiSource[0]);
+        }
+
+        private void Button_Click_Stop(object sender, RoutedEventArgs e)
+        {
+            ALFW.SourceStop(uiSource[0]);
+        }
+
+        private void Button_Click_Resume(object sender, RoutedEventArgs e)
+        {
+            ALFW.SourcePlay(uiSource[0]);
+        }
+
+        private void Slider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            ALFW.Sourcef(uiSource[0], ALFW.AL_GAIN, (float)VolumeSlider.Value);
+
+        }
+
+        private void TimeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            ALFW.Sourcef(uiSource[0], ALFW.AL_SEC_OFFSET, (float)TimeSlider.Value * ALFW.GetLength(uiBuffer[0]));
         }
     }
 }

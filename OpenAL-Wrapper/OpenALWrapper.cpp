@@ -78,6 +78,13 @@ namespace OpenALWrapper
 		alSourceStop(sid);
 	}
 
+	int ALFW::GetSourcei(unsigned int sid, int param)
+	{
+		ALint state = 0;
+		alGetSourcei(sid, param, &state);
+		return state;
+	}
+
 	float ALFW::GetOffsetSeconds(unsigned int sid)
 	{
 		ALfloat seconds = 0.0f;

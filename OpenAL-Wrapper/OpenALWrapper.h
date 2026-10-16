@@ -27,5 +27,6 @@ namespace OpenALWrapper {
 		static const int AL_LOOPING = 0x1007;
 		static const int AL_BUFFER = 0x1009;
 		static const int AL_GAIN = 0x100A;
+		static const int AL_SEC_OFFSET = 0x1024;
 	};
 }

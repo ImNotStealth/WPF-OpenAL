@@ -43,10 +43,6 @@ namespace OpenALWrapper
 	{
 		marshal_context ctx;
 		const char* nativePath = ctx.marshal_as<const char*>(path);
-		AllocConsole();
-		FILE* f;
-		freopen_s(&f, "CONOUT$", "w", stdout);
-		std::cout << nativePath << std::endl;
 		return ALFWLoadWaveToBuffer(nativePath, buffer);
 	}
 

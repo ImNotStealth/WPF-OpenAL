@@ -58,6 +58,11 @@ namespace OpenALWrapper
 		alSourcei(sid, param, value);
 	}
 
+	void ALFW::Sourcef(unsigned int sid, ALenum param, float value)
+	{
+		alSourcef(sid, param, value);
+	}
+
 	void ALFW::SourcePlay(unsigned int sid)
 	{
 		alSourcePlay(sid);

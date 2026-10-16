@@ -77,4 +77,26 @@ namespace OpenALWrapper
 	{
 		alSourceStop(sid);
 	}
+
+	float ALFW::GetOffsetSeconds(unsigned int sid)
+	{
+		ALfloat seconds = 0.0f;
+		alGetSourcef(sid, AL_SEC_OFFSET, &seconds);
+		return seconds;
+	}
+
+	float ALFW::GetLength(unsigned int bid)
+	{
+		ALint size = 0, freq = 0, channels = 0, bits = 0;
+		alGetBufferi(bid, AL_SIZE, &size);
+		alGetBufferi(bid, AL_FREQUENCY, &freq);
+		alGetBufferi(bid, AL_CHANNELS, &channels);
+		alGetBufferi(bid, AL_BITS, &bits);
+		AllocConsole();
+		FILE* f;
+		freopen_s(&f, "CONOUT$", "w", stdout);
+		printf("size=%d freq=%d ch=%d bits=%d err=0x%x\n", size, freq, channels, bits, alGetError());
+		float duration = (float)size / (freq * channels * (bits / 8));
+		return duration;
+	}
 }

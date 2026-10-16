@@ -20,6 +20,9 @@ namespace OpenALWrapper {
 		static void SourcePause(unsigned int sid);
 		static void SourceStop(unsigned int sid);
 
+		static float GetOffsetSeconds(unsigned int sid);
+		static float GetLength(unsigned int bid);
+
 	public:
 		static const int AL_LOOPING = 0x1007;
 		static const int AL_BUFFER = 0x1009;

@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace WPF_OpenAL
 {
@@ -23,6 +24,9 @@ namespace WPF_OpenAL
     {
         public uint[] uiBuffer = new uint[1];
         uint[] uiSource = new uint[1];
+
+        private DispatcherTimer _timer;
+        private bool _isDragging;
         public MainWindow()
         {
             InitializeComponent();
@@ -41,14 +45,43 @@ namespace WPF_OpenAL
                 ALFW.GenSources(uiSource);
             }
 
+            _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
+            _timer.Tick += Timer_Tick;
+            _timer.Start();
         }
+        private static string FormatTime(double seconds)
+        {
+            int total = (int)seconds;         
+            int min = total / 60;
+            int sec = total % 60;
+            return $"{min}:{sec:D2}";          
+        }
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            if (_isDragging) return;              
+            if (ALFW.GetSourcei(uiSource[0], ALFW.AL_SOURCE_STATE) == ALFW.AL_PLAYING)
+            {
+                float duration = ALFW.GetLength(uiBuffer[0]);
+                if (duration > 0)
+                {
+                    TimeSlider.Value = ALFW.GetOffsetSeconds(uiSource[0]) / duration;
+                    double offset = ALFW.GetOffsetSeconds(uiSource[0]);
+
+                    Timer.Content = $"{FormatTime(offset)} / {FormatTime(duration)}";
+                }
+                else
+                {
+                    TimeSlider.Value = 0;
+                }
+            }
+            
+        }
+
 
         private void Button_Click_Play(object sender, RoutedEventArgs e)
         {
             if (SongList.SelectedItem == null)
                 return;
-
-            //Trace.WriteLine(uiBuffer[0]);
 
             ALFW.SourceStop(uiSource[0]);
             ALFW.Sourcei(uiSource[0], ALFW.AL_BUFFER, 0);
@@ -56,7 +89,7 @@ namespace WPF_OpenAL
             string[] split = SongList.SelectedItem.ToString().Split(".");
             string extension = split[split.Length - 1];
 
-            if(extension== "wav")
+            if (extension == "wav")
             {
                 if (!ALFW.LoadWaveToBuffer(SongList.SelectedItem.ToString(), uiBuffer[0]))
                     Trace.WriteLine("Failed to load " + SongList.SelectedItem.ToString());

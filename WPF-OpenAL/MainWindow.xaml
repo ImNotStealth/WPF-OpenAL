@@ -12,7 +12,7 @@
             <MenuItem x:Name ="ExportButton" Header="Export playlist" RenderTransformOrigin="0.493,0.462" Height="24" Width="88" Click="ExportButton_Click"/>
             <MenuItem x:Name ="ImportButton" Header="Import playlist" RenderTransformOrigin="0.493,0.462" Height="24" Width="88" Click="ImportButton_Click"/>
         </Menu>
-        <Border HorizontalAlignment="Center" Height="20" VerticalAlignment="Bottom" Width="170" Margin="0,0,0,8">
+        <Border HorizontalAlignment="Center" Height="20" VerticalAlignment="Bottom" Width="170" Margin="0,0,0,13">
             <Grid Margin="10,0,10,0">
                 <Button Content="Play" HorizontalAlignment="Left" Margin="74,0,0,0" VerticalAlignment="Center" Click="Button_Click_Play"/>
                 <Button Content="Stop" HorizontalAlignment="Left" Margin="40,0,0,0" VerticalAlignment="Top" Click="Button_Click_Stop"/>
@@ -20,14 +20,16 @@
                 <Button Content="Pause" HorizontalAlignment="Left" VerticalAlignment="Center" Click="Button_Click_Pause"/>
             </Grid>
         </Border>
-        <DockPanel Height="26" Margin="0,0,10,5" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="299">
+        <DockPanel Margin="10,0,0,10" VerticalAlignment="Bottom" HorizontalAlignment="Left"
+           MinWidth="200" MaxWidth="304">
             <Label Content="Volume :" Width="56"/>
-            <Slider x:Name="VolumeSlider" DockPanel.Dock="Right" Margin="0,0,0,4" ValueChanged="Slider_ValueChanged" Maximum="1" HorizontalContentAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <Slider x:Name="VolumeSlider" Maximum="1" VerticalAlignment="Center"
+            ValueChanged="Slider_ValueChanged" Value="1" IsMoveToPointEnabled="True"/>
         </DockPanel>
-        <DockPanel Height="26" VerticalAlignment="Bottom" Margin="10,0,10,33">
+        <DockPanel Height="26" VerticalAlignment="Bottom" Margin="10,0,10,38">
             <Label Content="Time :" Width="45"/>
             <Label x:Name="Timer" Content="00:00/00:00" Width="78" Height="26" HorizontalAlignment="Left"/>
-            <Slider x:Name="TimeSlider" DockPanel.Dock="Bottom" VerticalContentAlignment="Bottom" VerticalAlignment="Bottom" HorizontalContentAlignment="Stretch" Margin="0,0,0,3" ValueChanged="TimeSlider_ValueChanged" Maximum="1"/>
+            <Slider x:Name="TimeSlider" DockPanel.Dock="Bottom" VerticalContentAlignment="Bottom" VerticalAlignment="Bottom" HorizontalContentAlignment="Stretch" Margin="0,0,0,3" ValueChanged="TimeSlider_ValueChanged" Maximum="1" IsMoveToPointEnabled="True"/>
         </DockPanel>
         <ListView x:Name="SongList" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="10,24,10,64" 
                   >

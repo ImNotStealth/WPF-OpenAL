@@ -15,6 +15,8 @@ namespace OpenALWrapper {
 
 		static void Sourcei(unsigned int sid, int param, int value);
 		static void SourcePlay(unsigned int sid);
+		static void SourcePause(unsigned int sid);
+		static void SourceStop(unsigned int sid);
 
 	public:
 		static const int AL_LOOPING = 0x1007;

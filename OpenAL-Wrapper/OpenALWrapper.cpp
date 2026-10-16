@@ -46,7 +46,6 @@ namespace OpenALWrapper
 		AllocConsole();
 		FILE* f;
 		freopen_s(&f, "CONOUT$", "w", stdout);
-		printf("hello from the dll\n");
 		std::cout << nativePath << std::endl;
 		return ALFWLoadWaveToBuffer(nativePath, buffer);
 	}
@@ -59,5 +58,15 @@ namespace OpenALWrapper
 	void ALFW::SourcePlay(unsigned int sid)
 	{
 		alSourcePlay(sid);
+	}
+
+	void ALFW::SourcePause(unsigned int sid)
+	{
+		alSourcePause(sid);
+	}
+
+	void ALFW::SourceStop(unsigned int sid)
+	{
+		alSourceStop(sid);
 	}
 }

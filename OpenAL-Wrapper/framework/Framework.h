@@ -8,6 +8,7 @@
 #include<fcntl.h>
 #include<conio.h>
 #include"al.h"
+#include "vorbis/vorbisfile.h"
 #include"alc.h"
 #include"efx.h"
 #include"efx-creative.h"
@@ -23,6 +24,7 @@ ALboolean ALFWShutdownOpenAL();
 
 // File loading functions
 ALboolean ALFWLoadWaveToBuffer(const char *szWaveFile, ALuint uiBufferID, ALenum eXRAMBufferMode = 0);
+ALboolean ALFWLoadOggToBuffer(const char *szOggFile, ALuint uiBufferID, ALenum eXRAMBufferMode = 0);
 
 // Extension Queries 
 ALboolean ALFWIsXRAMSupported();

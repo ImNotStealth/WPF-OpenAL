@@ -12,6 +12,7 @@ namespace OpenALWrapper {
 		static void GenBuffers(array<unsigned int>^ buffers);
 		static void GenSources(array<unsigned int>^ sources);
 		static bool LoadWaveToBuffer(System::String^ path, unsigned int buffer);
+		static bool LoadOggToBuffer(System::String^ path, unsigned int buffer);
 
 		static void Sourcei(unsigned int sid, int param, int value);
 		static void SourcePlay(unsigned int sid);

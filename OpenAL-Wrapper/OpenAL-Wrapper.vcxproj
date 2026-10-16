@@ -114,7 +114,7 @@
       <AdditionalIncludeDirectories>C:\Program Files (x86)\OpenAL 1.1 SDK\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\OpenAL32.lib";"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\EFX-Util_MT\EFX-Util.lib";"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\EFX-Util_MTDLL\EFX-Util.lib";%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\OpenAL32.lib";"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\EFX-Util_MT\EFX-Util.lib";"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\EFX-Util_MTDLL\EFX-Util.lib";"$(MSBuildProjectDirectory)\libogg.lib";"$(MSBuildProjectDirectory)\libvorbis_static.lib";"$(MSBuildProjectDirectory)\libvorbisfile_static.lib";%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -129,7 +129,7 @@
       <AdditionalIncludeDirectories>C:\Program Files (x86)\OpenAL 1.1 SDK\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\OpenAL32.lib";"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\EFX-Util_MT\EFX-Util.lib";"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\EFX-Util_MTDLL\EFX-Util.lib";%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\OpenAL32.lib";"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\EFX-Util_MT\EFX-Util.lib";"C:\Program Files (x86)\OpenAL 1.1 SDK\libs\Win64\EFX-Util_MTDLL\EFX-Util.lib";"$(MSBuildProjectDirectory)\libogg.lib";"$(MSBuildProjectDirectory)\libvorbis_static.lib";"$(MSBuildProjectDirectory)\libvorbisfile_static.lib";%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -137,9 +137,17 @@
     <ClInclude Include="framework\CWaves.h" />
     <ClInclude Include="framework\Framework.h" />
     <ClInclude Include="framework\LoadOAL.h" />
+    <ClInclude Include="framework\vorbis\codec.h" />
+    <ClInclude Include="framework\vorbis\ogg\ogg.h" />
+    <ClInclude Include="framework\vorbis\ogg\os_types.h" />
+    <ClInclude Include="framework\vorbis\vorbisenc.h" />
+    <ClInclude Include="framework\vorbis\vorbisfile.h" />
     <ClInclude Include="OpenALWrapper.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Resource.h" />
+    <ClInclude Include="vorbis\codec.h" />
+    <ClInclude Include="vorbis\vorbisenc.h" />
+    <ClInclude Include="vorbis\vorbisfile.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AssemblyInfo.cpp" />

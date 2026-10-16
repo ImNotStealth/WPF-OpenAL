@@ -50,6 +50,13 @@ namespace OpenALWrapper
 		return ALFWLoadWaveToBuffer(nativePath, buffer);
 	}
 
+	bool ALFW::LoadOggToBuffer(System::String^ path, unsigned int buffer)
+	{
+		marshal_context ctx;
+		const char* nativePath = ctx.marshal_as<const char*>(path);
+		return ALFWLoadOggToBuffer(nativePath, buffer);
+	}
+
 	void ALFW::Sourcei(unsigned int sid, ALenum param, int value)
 	{
 		alSourcei(sid, param, value);

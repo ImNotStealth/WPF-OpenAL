@@ -31,6 +31,7 @@
 #include "aldlist.h"
 
 static CWaves *g_pWaveLoader = NULL;
+static CWaves *g_pOggLoader = NULL;
 
 // Imported EFX functions
 
@@ -193,6 +194,85 @@ ALboolean ALFWLoadWaveToBuffer(const char *szWaveFile, ALuint uiBufferID, ALenum
 		}
 	}
 
+	return bReturn;
+}
+
+static ALboolean ALFWUploadOgg(OggVorbis_File* vf, ALuint uiBufferID, ALenum eXRAMBufferMode)
+{
+	vorbis_info* vi = ov_info(vf, -1);
+	if (!vi || vi->channels < 1 || vi->channels > 2) {
+		fprintf(stderr, "Only mono and stereo Ogg files are supported\n");
+		return AL_FALSE;
+	}
+	ALenum format = (vi->channels == 1) ? AL_FORMAT_MONO16 : AL_FORMAT_STEREO16;
+
+	ogg_int64_t total = ov_pcm_total(vf, -1);
+	if (total <= 0) {
+		fprintf(stderr, "Could not determine Ogg length\n");
+		return AL_FALSE;
+	}
+
+	size_t data_len = (size_t)total * vi->channels * 2;
+	std::vector<char> pcm(data_len);
+	size_t offset = 0;
+
+	// Decode: little-endian, 16-bit, signed
+	while (offset < data_len) {
+		int bitstream = 0;
+		size_t want = data_len - offset;
+		if (want > 4096) want = 4096;
+
+		long ret = ov_read(vf, &pcm[offset], (int)want, 0, 2, 1, &bitstream);
+		if (ret == 0)
+			break;                      // EOF
+		if (ret < 0) {
+			if (ret == OV_HOLE)
+				continue;               // recoverable gap in the stream
+			fprintf(stderr, "Faulty ogg file (ov_read error %ld)\n", ret);
+			return AL_FALSE;
+		}
+		offset += (size_t)ret;
+	}
+
+	if (offset == 0) {
+		fprintf(stderr, "Ogg file contained no audio data\n");
+		return AL_FALSE;
+	}
+
+	// Set XRAM mode (if applicable), same as the wave loader
+	if (eaxSetBufferMode && eXRAMBufferMode)
+		eaxSetBufferMode(1, &uiBufferID, eXRAMBufferMode);
+
+	alGetError();
+	alBufferData(uiBufferID, format, &pcm[0], (ALsizei)offset, vi->rate);
+	if (alGetError() != AL_NO_ERROR) {
+		fprintf(stderr, "Failed to send audio data to OpenAL\n");
+		return AL_FALSE;
+	}
+
+	return AL_TRUE;
+}
+
+ALboolean ALFWLoadOggToBuffer(const char* szOggFile, ALuint uiBufferID, ALenum eXRAMBufferMode)
+{
+	FILE* fp = fopen(szOggFile, "rb");
+	if (!fp) {
+		fprintf(stderr, "Could not open file `%s`\n", szOggFile);
+		return AL_FALSE;
+	}
+
+	// OV_CALLBACKS_NOCLOSE: we fclose() ourselves
+	OggVorbis_File vf;
+	if (ov_open_callbacks(fp, &vf, NULL, 0, OV_CALLBACKS_NOCLOSE) < 0) {
+		fprintf(stderr, "Stream is not a valid OggVorbis stream!\n");
+		fclose(fp);
+		return AL_FALSE;
+	}
+
+	ALboolean bReturn = ALFWUploadOgg(&vf, uiBufferID, eXRAMBufferMode);
+
+	ov_clear(&vf);
+	fclose(fp);
 	return bReturn;
 }
 

@@ -8,8 +8,9 @@
         Title="MainWindow" Height="451" Width="797">
     <Grid>
         <Menu VerticalAlignment="Top" Margin="0,0,0,0" Height="24" >
-            <MenuItem x:Name ="FileButton" Header="File" RenderTransformOrigin="0.493,0.462" Height="24" Width="29" Click="FileButton_Click">
-            </MenuItem>
+            <MenuItem x:Name ="FileButton" Header="File" RenderTransformOrigin="0.493,0.462" Height="24" Width="29" Click="FileButton_Click"/>
+            <MenuItem x:Name ="ExportButton" Header="Export playlist" RenderTransformOrigin="0.493,0.462" Height="24" Width="88" Click="ExportButton_Click"/>
+            <MenuItem x:Name ="ImportButton" Header="Import playlist" RenderTransformOrigin="0.493,0.462" Height="24" Width="88" Click="ImportButton_Click"/>
         </Menu>
         <Border HorizontalAlignment="Center" Height="20" VerticalAlignment="Bottom" Width="170" Margin="0,0,0,8">
             <Grid Margin="10,0,10,0">
